@@ -26,6 +26,8 @@ Les versions suivantes s'installent par-dessus la précédente, sans perdre vos 
 
 - **Avant de partir (avec réseau)** : bouton nuage › « Autour du parcours » ou « Zone affichée ». Ce bouton télécharge le fond IGN, les chemins et les altitudes.
 - **Enregistrer** : bouton rond rouge. Une notification « ABEF Sentiers enregistre votre trace » reste affichée, et vous pouvez éteindre l'écran.
+- **Garder un parcours tracé** : bouton « Enregistrer » sous Chemins / Ligne droite. Une fois enregistré, « Nouveau » vide la carte pour tracer le suivant.
+- **Mes parcours** (bouton dossier, à droite) : tout ce qui est enregistré. L'œil affiche un parcours sur la carte (plusieurs à la fois, chacun sa couleur), la corbeille le supprime, avec « Annuler » juste après. « Sélectionner » permet d'en afficher ou d'en supprimer plusieurs d'un coup.
 - Le bouton retour d'Android met l'appli en arrière-plan sans arrêter l'enregistrement.
 
 ## Autre solution : Android Studio sur ordinateur

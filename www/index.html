@@ -79,9 +79,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
 .btn.danger{color:var(--redk)}
 .grid .btn{flex-direction:column;gap:3px;font-size:13px;min-height:60px;padding:6px 4px}
-#traces h3{margin:14px 0 4px}
-.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:0 2px 0 12px;margin:6px 0}
-.chip .lk{flex:1;text-align:left;border:0;background:transparent;min-height:42px;font-weight:600;color:var(--vio);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#traces h3{margin:0;flex:1}
+.trh{display:flex;align-items:center;gap:8px;margin:14px 0 2px}
+.trh .btn{min-height:36px;font-size:14px;padding:0 10px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:0 2px 0 10px;margin:6px 0}
+.chip::before,.sw{content:"";width:14px;height:5px;border-radius:3px;background:var(--c,var(--vio));flex:none;display:inline-block}
+.chip .lk{flex:1;text-align:left;border:0;background:transparent;min-height:42px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rstat{display:flex;align-items:center;gap:8px;margin:8px 0 0;min-height:40px}
+.rstat .rs{width:22px;height:22px;display:grid;place-items:center;flex:none;color:var(--ok)}
+.rstat .rs i{width:10px;height:10px;border-radius:50%;background:#e8a400}
+.rstat #rname{flex:1;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rstat.saved #rname{color:var(--ink);font-weight:600}
+.rstat .btn{min-height:40px;font-size:14px;padding:0 12px;gap:5px;flex:none}
+.rstat .btn .ic{width:19px;height:19px}
 .chip .x{width:42px;height:42px;border:0;background:transparent;display:grid;place-items:center;color:var(--mute)}
 .net{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 .net .dot{width:10px;height:10px;border-radius:50%;background:#9aa49d;flex:none}
@@ -107,6 +117,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 
 .toast{position:fixed;z-index:3000;left:50%;bottom:calc(var(--ph) + 14px);transform:translateX(-50%);background:#1b241f;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;box-shadow:var(--sh);width:max-content;max-width:min(92vw,520px);opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
+.toast.act{display:flex;align-items:center;gap:10px;padding:4px 6px 4px 16px}
+.toast.act.on{pointer-events:auto}
+.toast .tact,.undo button{border:0;background:transparent;color:#ffd54f;font-weight:700;font-size:15px;min-height:40px;padding:0 10px;flex:none}
 .busy{position:fixed;z-index:2500;top:calc(var(--st) + 66px);left:50%;transform:translateX(-50%);background:var(--bg);color:var(--ink);border-radius:20px;padding:7px 14px 7px 12px;box-shadow:var(--sh);font-size:14px;display:none;align-items:center;gap:8px;white-space:nowrap}
 .busy.on{display:flex}
 .busy::before{content:"";width:14px;height:14px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--red);animation:spin .8s linear infinite}
@@ -129,12 +142,32 @@ dialog.dlg::backdrop{background:rgba(10,15,12,.45)}
 .check input{width:22px;height:22px;accent-color:var(--red);flex:none}
 .check small{color:var(--mute);font-size:13px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lbar{position:sticky;top:0;z-index:2;background:var(--bg);padding:2px 0 4px}
+.lq{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+.fchips{display:flex;gap:6px;overflow-x:auto;margin:8px 0 0;scrollbar-width:none}
+.fchips button{flex:none;min-height:36px;border:1px solid var(--line);border-radius:18px;background:var(--bg);padding:0 12px;font-size:14px}
+.fchips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.ltools{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ltools .note{flex:1;margin:0;white-space:nowrap}
+.ltools .btn{min-height:40px;font-size:14px;padding:0 11px}
+.ltools .check{min-height:40px;margin-right:auto}
 .lib{list-style:none;margin:0;padding:0}
-.lib li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.lib li{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:8px 8px 8px 10px;margin:8px 0}
+.lib li.sh{border-left-color:var(--c)}
+.lib .h{display:flex;align-items:flex-start;gap:6px}
+.lib .tx{flex:1;padding-top:2px}
 .lib .t{font-weight:650;overflow-wrap:anywhere}
 .lib .m{font-size:13px;color:var(--mute)}
 .lib .a{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .lib .a .btn{min-height:40px;font-size:14px;padding:0 10px}
+.ib{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);display:grid;place-items:center;flex:none;color:var(--mute)}
+.ib[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.ib.danger{color:var(--redk)}
+.lib label.sel{display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px}
+.lib label.sel input{width:24px;height:24px;accent-color:var(--red);flex:none}
+.lib li.ck{border-color:var(--red);background:var(--bg2)}
+.undo{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;gap:8px;background:#1b241f;color:#fff;border-radius:12px;padding:4px 4px 4px 14px;margin:8px 0;box-shadow:var(--sh)}
+.undo span{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--bg2);color:var(--mute);margin-right:6px;vertical-align:1px}
 .note{font-size:13px;color:var(--mute)}
 .dlg h3{font-size:15px;margin:18px 0 2px}
@@ -193,6 +226,7 @@ dialog.dlg::backdrop{background:rgba(10,15,12,.45)}
   <button type="button" class="fab" id="bLayers" title="Fonds de carte et calques" aria-label="Fonds de carte et calques"><span data-ic="layers"></span></button>
   <button type="button" class="fab" id="bLoc" title="Ma position" aria-label="Ma position"><span data-ic="locate"></span></button>
   <button type="button" class="fab rec" id="bRec" title="Enregistrer ma trace GPS" aria-label="Enregistrer ma trace GPS"><span data-ic="rec"></span></button>
+  <button type="button" class="fab" id="bLibF" title="Mes parcours" aria-label="Mes parcours"><span data-ic="folder"></span></button>
   <button type="button" class="fab" id="bOff" title="Cartes hors ligne" aria-label="Cartes hors ligne"><span data-ic="offline"></span><i class="badge" id="offBadge" hidden></i></button>
   <button type="button" class="fab" id="bSet" title="Réglages" aria-label="Réglages"><span data-ic="gear"></span></button>
 </div>
@@ -210,7 +244,7 @@ dialog.dlg::backdrop{background:rgba(10,15,12,.45)}
 
 <section class="panel" id="panel" aria-label="Parcours">
   <button type="button" class="grab" id="grab" aria-label="Afficher plus d’options" aria-expanded="false"></button>
-  <header class="ph"><h1><img class="mark" src="icons/icon-192.png" alt="">ABEF Sentiers</h1><p id="rname">Nouveau parcours</p></header>
+  <header class="ph"><h1><img class="mark" src="icons/icon-192.png" alt="">ABEF Sentiers</h1></header>
   <div class="row">
     <div class="seg" role="group" aria-label="Mode de tracé">
       <button type="button" id="mP" aria-pressed="true" title="Le tracé suit les chemins connus"><span data-ic="path"></span>Chemins</button>
@@ -219,6 +253,7 @@ dialog.dlg::backdrop{background:rgba(10,15,12,.45)}
     <button type="button" class="ibtn" id="bUndo" title="Annuler (Ctrl+Z)" aria-label="Annuler"><span data-ic="undo"></span></button>
   </div>
   <p class="hint" id="hint"></p>
+  <div class="rstat" id="rstat" hidden><span class="rs" id="rsIc"></span><span id="rname">Parcours non enregistré</span><button type="button" class="btn" id="bQuick"></button></div>
   <div class="stats">
     <div class="stat"><b id="sDist">0 m</b><span>Distance</span></div>
     <div class="stat"><b id="sUp">—</b><span>Montée</span></div>
@@ -236,7 +271,7 @@ dialog.dlg::backdrop{background:rgba(10,15,12,.45)}
       <button type="button" class="btn" id="bShare"><span data-ic="link"></span>Lien</button>
       <button type="button" class="btn" id="bLib"><span data-ic="folder"></span>Mes parcours</button>
       <button type="button" class="btn" id="bImp"><span data-ic="upload"></span>Importer</button>
-      <button type="button" class="btn danger" id="bNew"><span data-ic="trash"></span>Effacer</button>
+      <button type="button" class="btn" id="bNew"><span data-ic="plus"></span>Nouveau</button>
     </div>
     <div id="traces"></div>
     <div class="net"><span class="dot" id="nDot"></span><span id="nTxt">Zoomez pour charger les chemins</span><button type="button" class="btn" id="bLoad">Charger ici</button></div>
@@ -309,6 +344,9 @@ const ICONS = {
   play: '<path d="M8 5v14l11-7z"/>',
   stop: '<rect x="6" y="6" width="12" height="12" rx="1.5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  eye: '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  select: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="m8 12 3 3 5-6"/>',
   share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 13.3 7.6 4.4M15.8 6.3 8.2 10.7"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
   offline: '<path d="M7 18.5a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 8a4.2 4.2 0 0 1 .7 8.4"/><path d="M12 10.5v9.5m-3.2-3.2L12 20l3.2-3.2"/>'
@@ -317,10 +355,17 @@ const ic = n => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (ICO
 document.querySelectorAll('[data-ic]').forEach(el => { el.outerHTML = ic(el.dataset.ic); });
 
 const els = {};
-['q','results','searchForm','bLayers','bLoc','bRec','bOff','offBadge','bSet','recbar','rState','rTime','rDist','rSpd','rUp','rFollow','rPause','rStop','panel','grab','rname','mP','mL','bUndo','hint','sDist','sUp','sDn','sTime','prof','fig','cv','tip','figEmpty','bLoop','bRev','bFit','bSave','bExp','bShare','bLib','bImp','bNew','traces','nDot','nTxt','bLoad','fileIn','busy','toast'].forEach(id => els[id] = document.getElementById(id));
+['q','results','searchForm','bLayers','bLoc','bRec','bLibF','bOff','offBadge','bSet','recbar','rState','rTime','rDist','rSpd','rUp','rFollow','rPause','rStop','panel','grab','rname','rstat','rsIc','bQuick','mP','mL','bUndo','hint','sDist','sUp','sDn','sTime','prof','fig','cv','tip','figEmpty','bLoop','bRev','bFit','bSave','bExp','bShare','bLib','bImp','bNew','traces','nDot','nTxt','bLoad','fileIn','busy','toast'].forEach(id => els[id] = document.getElementById(id));
 
 let toastT = null;
-function toast(m, ms = 3800){ els.toast.textContent = m; els.toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => els.toast.classList.remove('on'), ms); }
+// message bref ; act = {label, fn} ajoute un bouton (ex. « Annuler » après une suppression)
+function toast(m, ms = 3800, act){
+  const t = els.toast; clearTimeout(toastT);
+  t.textContent = ''; const s = document.createElement('span'); s.textContent = m; t.append(s);
+  t.classList.toggle('act', !!act);
+  if (act){ const b = document.createElement('button'); b.type = 'button'; b.className = 'tact'; b.textContent = act.label; b.onclick = () => { clearTimeout(toastT); t.classList.remove('on', 'act'); act.fn(); }; t.append(b); }
+  t.classList.add('on'); toastT = setTimeout(() => t.classList.remove('on', 'act'), ms);
+}
 let busyN = 0, busyT = null;
 function busy(on, txt){
   busyN = Math.max(0, busyN + (on ? 1 : -1)); clearTimeout(busyT);
@@ -504,7 +549,9 @@ const NET = {ways: new Map(), feats: new Map(), oc: new Set(), gc: new Set(), fl
 
 const IDB = {
   p: null,
-  open(){ if (this.p) return this.p; this.p = new Promise(res => { try{ const r = indexedDB.open('abef-sentiers', 2); r.onupgradeneeded = () => { const db = r.result; for (const st of ['cells', 'dem']) if (!db.objectStoreNames.contains(st)) db.createObjectStore(st); }; r.onsuccess = () => res(r.result); r.onerror = () => res(null); r.onblocked = () => res(null); }catch(e){ res(null); } }); return this.p; },
+  open(){ if (this.p) return this.p; this.p = new Promise(res => { try{ const r = indexedDB.open('abef-sentiers', 3); r.onupgradeneeded = () => { const db = r.result; for (const st of ['cells', 'dem', 'lib']) if (!db.objectStoreNames.contains(st)) db.createObjectStore(st); }; r.onsuccess = () => { const db = r.result; db.onversionchange = () => db.close(); res(db); }; r.onerror = () => res(null); r.onblocked = () => res(null); }catch(e){ res(null); } }); return this.p; },
+  // écriture groupée : vrai seulement une fois la transaction validée
+  async tx(st, fn){ const db = await this.open(); if (!db) return false; return new Promise(res => { try{ const t = db.transaction(st, 'readwrite'); fn(t.objectStore(st)); t.oncomplete = () => res(true); t.onerror = t.onabort = () => res(false); }catch(e){ res(false); } }); },
   async req(st, mode, fn){ const db = await this.open(); if (!db) return null; return new Promise(res => { try{ const q = fn(db.transaction(st, mode).objectStore(st)); q.onsuccess = () => res(q.result === undefined ? null : q.result); q.onerror = () => res(null); }catch(e){ res(null); } }); },
   get(k, st = 'cells'){ return this.req(st, 'readonly', o => o.get(k)); },
   set(k, v, st = 'cells'){ return this.req(st, 'readwrite', o => o.put(v, k)); },
@@ -1098,7 +1145,7 @@ function updateStats(){
   els.sTime.innerHTML = tot ? unitH(fmtDur(t)) : '—';
   els.sTime.title = has ? '' : 'Sans le dénivelé pour l’instant';
   R.stats = {d: tot, up: has ? up : null, dn: has ? dn : null, t};
-  els.rname.textContent = R.name || (R.wps.length ? 'Parcours non enregistré' : 'Nouveau parcours');
+  updateRStat();
 }
 const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || '#667';
 function drawProfile(){
@@ -1181,7 +1228,9 @@ els.grab.onclick = () => { const o = els.panel.classList.toggle('open'); els.gra
 els.bLoop.onclick = () => { if (R.wps.length < 2){ toast('Tracez d’abord au moins deux points'); return; } Q.run(() => addPoint(R.wps[0].slice())); };
 els.bRev.onclick = () => Q.run(reverseRoute);
 els.bFit.onclick = () => { const all = []; const fc = fullCoords(); cat(all, fc.c); for (const t of TR.values()) t.g.eachLayer(l => { if (l.getLatLngs) all.push(...l.getLatLngs().map(x => [x.lat, x.lng])); }); if (all.length) fitTo(L.latLngBounds(all)); else toast('Rien à afficher'); };
-els.bNew.onclick = async () => { if (!R.wps.length){ toast('Le parcours est déjà vide'); return; } if (await confirmBox('Effacer le parcours', 'Le parcours en cours sera effacé de la carte. Le bouton Annuler permet de le récupérer.', 'Effacer')) clearRoute(); };
+els.bNew.onclick = newRoute;
+els.bQuick.onclick = () => { if (routeSaved()) newRoute(); else saveRoute(); };
+els.bLibF.onclick = openLib;
 els.bSave.onclick = saveRoute;
 els.bExp.onclick = async () => { if (R.wps.length < 2){ toast('Tracez d’abord un parcours'); return; } await ensureProfile(); openExport(routeSource()); };
 els.bShare.onclick = shareLink;
@@ -1368,8 +1417,12 @@ async function recStop(){
   if (!r || r.value === 'cont') return;
   if (r.value === 'drop'){ if (n >= 2 && !(await confirmBox('Supprimer la trace', 'La trace GPS enregistrée sera perdue.', 'Supprimer'))) return; recEnd(); toast('Enregistrement arrêté'); return; }
   const name = ((r.data.name || '').trim()) || 'Trace du ' + dateStr(REC.tStart);
-  const it = trackItem(name, segs, 'gps'); recEnd();
-  libAdd(it); showTrace(it, true); toast('Trace enregistrée dans « Mes parcours »');
+  const it = trackItem(name, segs, 'gps'), keep = LS.get('rec', null); recEnd();
+  await LIBP;
+  if (await libPut(it)){ showTrace(it, true); toast('Trace enregistrée dans « Mes parcours »'); return; }
+  // mémoire pleine : la trace reste récupérable au prochain démarrage, et on propose de l'exporter tout de suite
+  if (keep) LS.set('rec', keep);
+  showTrace(it, true); openExport(traceSource(it));
 }
 els.bRec.onclick = () => { if (REC.on){ recStop(); return; } recStart(); };
 els.rPause.onclick = recPause;
@@ -1396,21 +1449,34 @@ function trackItem(name, lines, src){
     lines: lines.map(l => ({p: encPoly(l, 6), z: l.map(p => p[2] == null || !isFinite(p[2]) ? null : Math.round(p[2] * 10) / 10), t: l.map(p => p[3] && t0 ? Math.round((p[3] - t0) / 1000) : null)})), wpts: []};
 }
 function traceLines(it){ return (it.lines || []).map(l => { const c = decPoly(l.p, 6); return c.map((q, i) => [q[0], q[1], l.z ? l.z[i] : null, l.t && l.t[i] != null && it.t0 ? it.t0 + l.t[i] * 1000 : null]); }); }
-function showTrace(it, fit){
-  hideTrace(it.id);
+// géométrie d'un élément de « Mes parcours » (parcours tracé ou trace GPS / importée)
+function itemLines(it){
+  if (it.type !== 'route') return traceLines(it).map(l => l.map(p => [p[0], p[1]]));
+  const w = decPoly(it.w || '', 6), c = [];
+  (it.s || []).forEach((s, i) => cat(c, s[1] ? decPoly(s[1], 6) : [w[i], w[i + 1]].filter(Boolean)));
+  return c.length > 1 ? [c] : [];
+}
+// une couleur par élément affiché, pour distinguer plusieurs sentiers sur la carte
+const TCOL = ['#7a3fb8', '#00838f', '#c2185b', '#8d5524', '#3d5a80', '#5f7d14'];
+function pickCol(){ const n = new Map(TCOL.map(c => [c, 0])); for (const t of TR.values()) if (n.has(t.c)) n.set(t.c, n.get(t.c) + 1); return [...n.entries()].sort((a, b) => a[1] - b[1])[0][0]; }
+function saveShown(){ LS.set('shown', [...TR.entries()].filter(([id]) => LIB.some(x => x.id === id)).map(([id, t]) => [id, t.c])); }
+function showTrace(it, fit, col){
+  const old = TR.get(it.id), c = col || (old && old.c) || pickCol();
+  if (old){ old.g.remove(); TR.delete(it.id); }
   const g = L.featureGroup();
-  for (const l of traceLines(it)){ const c = l.map(p => [p[0], p[1]]); L.polyline(c, {color: '#fff', weight: 8, opacity: .9, bubblingMouseEvents: false}).addTo(g); L.polyline(c, {color: '#7a3fb8', weight: 4.5, bubblingMouseEvents: false}).addTo(g); }
-  for (const w of it.wpts || []) L.marker([w[0], w[1]], {icon: L.divIcon({className: '', html: '<span class="wpt">' + esc(w[2] || '•') + '</span>', iconSize: [0, 0]}), keyboard: false}).addTo(g);
+  for (const l of itemLines(it)){ L.polyline(l, {color: '#fff', weight: 8, opacity: .9, bubblingMouseEvents: false}).addTo(g); L.polyline(l, {color: c, weight: 4.5, bubblingMouseEvents: false}).addTo(g); }
+  for (const w of it.wpts || []) L.marker([w[0], w[1]], {icon: L.divIcon({className: '', html: '<span class="wpt" style="background:' + c + '">' + esc(w[2] || '•') + '</span>', iconSize: [0, 0]}), keyboard: false}).addTo(g);
   g.on('click', ev => { L.DomEvent.stopPropagation(ev); tracePopup(it.id, ev.latlng); });
-  g.addTo(map); TR.set(it.id, {item: it, g});
+  g.addTo(map); TR.set(it.id, {item: it, g, c});
   if (fit) fitTo(g.getBounds());
-  renderTraces();
+  renderTraces(); saveShown();
 }
-function hideTrace(id){ const t = TR.get(id); if (t){ t.g.remove(); TR.delete(id); renderTraces(); } }
+function hideTrace(id){ const t = TR.get(id); if (t){ t.g.remove(); TR.delete(id); renderTraces(); saveShown(); } }
+function hideAll(){ for (const id of [...TR.keys()]) hideTrace(id); }
 function renderTraces(){
-  els.traces.innerHTML = TR.size ? '<h3>Traces affichées</h3>' + [...TR.values()].map(({item}) => '<div class="chip"><button type="button" class="lk" data-a="fit" data-id="' + esc(item.id) + '">' + esc(item.name) + '</button><span class="num note">' + fmtKm(item.d) + '</span><button type="button" class="x" data-a="hide" data-id="' + esc(item.id) + '" aria-label="Masquer la trace">' + ic('x') + '</button></div>').join('') : '';
+  els.traces.innerHTML = TR.size ? '<div class="trh"><h3>Sur la carte</h3>' + (TR.size > 1 ? '<button type="button" class="btn" data-a="hideall">Tout masquer</button>' : '') + '</div>' + [...TR.values()].map(({item, c}) => '<div class="chip" style="--c:' + c + '"><button type="button" class="lk" data-a="fit" data-id="' + esc(item.id) + '">' + esc(item.name) + '</button><span class="num note">' + fmtKm(item.d) + '</span><button type="button" class="x" data-a="hide" data-id="' + esc(item.id) + '" aria-label="Masquer de la carte">' + ic('x') + '</button></div>').join('') : '';
 }
-els.traces.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; const t = TR.get(b.dataset.id); if (!t) return; if (b.dataset.a === 'hide') hideTrace(b.dataset.id); else { fitTo(t.g.getBounds()); tracePopup(b.dataset.id, t.g.getBounds().getCenter()); } });
+els.traces.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.a === 'hideall'){ hideAll(); return; } const t = TR.get(b.dataset.id); if (!t) return; if (b.dataset.a === 'hide') hideTrace(b.dataset.id); else { fitTo(t.g.getBounds()); tracePopup(b.dataset.id, t.g.getBounds().getCenter()); } });
 async function traceClimb(it){
   if (it._climb) return it._climb;
   const c = []; for (const l of traceLines(it)) cat(c, l.map(p => [p[0], p[1]]));
@@ -1418,19 +1484,28 @@ async function traceClimb(it){
   it._climb = climb(pr.z); return it._climb;
 }
 function tracePopup(id, ll){
-  const t = TR.get(id); if (!t) return; const it = t.item;
-  const el = popEl('<b>' + esc(it.name) + '</b><span class="num">' + fmtKm(it.d) + (it.dur ? ' · ' + fmtDur(it.dur) : '') + '<span data-up> · dénivelé…</span></span>' +
+  const t = TR.get(id); if (!t) return; const it = t.item, rt = it.type === 'route', saved = LIB.some(x => x.id === id);
+  const el = popEl('<b><span class="sw" style="--c:' + t.c + ';margin-right:7px;vertical-align:3px"></span>' + esc(it.name) + '</b><span class="num">' + fmtKm(it.d) +
+    (rt ? (it.up != null ? ' · +' + fmtInt(it.up) + ' m / −' + fmtInt(it.dn || 0) + ' m' : '') + (it.t ? ' · ' + fmtDur(it.t) + ' ' + (PROFN[it.prof] || '') : '') : (it.dur ? ' · ' + fmtDur(it.dur) : '') + '<span data-up> · dénivelé…</span>') + '</span>' +
+    '<button type="button" class="btn" data-a="edit">' + ic('path') + (rt ? 'Ouvrir pour modifier' : 'Modifier comme parcours') + '</button>' +
     '<button type="button" class="btn" data-a="add">' + ic('plus') + 'Continuer mon parcours jusqu’ici</button>' +
     '<button type="button" class="btn" data-a="exp">' + ic('download') + 'Exporter</button>' +
-    '<button type="button" class="btn" data-a="edit">' + ic('path') + 'Modifier comme parcours</button>' +
-    '<button type="button" class="btn" data-a="hide">' + ic('x') + 'Masquer</button>');
+    '<button type="button" class="btn" data-a="hide">' + ic('x') + 'Masquer de la carte</button>' +
+    (saved ? '<button type="button" class="btn danger" data-a="del">' + ic('trash') + 'Supprimer</button>' : ''));
   const pop = L.popup().setLatLng(ll).setContent(el).openOn(map);
-  traceClimb(it).then(c => { const s = el.querySelector('[data-up]'); if (s) s.textContent = ' · +' + fmtInt(c.up) + ' m / −' + fmtInt(c.dn) + ' m'; }).catch(() => { const s = el.querySelector('[data-up]'); if (s) s.textContent = ''; });
-  el.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; map.closePopup(pop); const a = b.dataset.a; if (a === 'add') Q.run(() => addPoint([ll.lat, ll.lng])); else if (a === 'exp') openExport(traceSource(it)); else if (a === 'edit') traceToRoute(it); else hideTrace(id); });
+  if (!rt) traceClimb(it).then(c => { const s = el.querySelector('[data-up]'); if (s) s.textContent = ' · +' + fmtInt(c.up) + ' m / −' + fmtInt(c.dn) + ' m'; }).catch(() => { const s = el.querySelector('[data-up]'); if (s) s.textContent = ''; });
+  el.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return; map.closePopup(pop); const a = b.dataset.a;
+    if (a === 'add') Q.run(() => addPoint([ll.lat, ll.lng]));
+    else if (a === 'exp') openExport(rt ? itemRouteSource(it) : traceSource(it));
+    else if (a === 'edit'){ if (rt) openItem(it); else traceToRoute(it); }
+    else if (a === 'del') delUndo([id]);
+    else hideTrace(id);
+  });
 }
-function traceToRoute(it){
+async function traceToRoute(it){
   const c = []; for (const l of traceLines(it)) cat(c, l.map(p => [p[0], p[1]]));
-  if (c.length < 2) return;
+  if (c.length < 2 || !(await guardUnsaved())) return;
   const cum = cumLen(c), tot = cum[cum.length - 1], sp = Math.max(300, tot / 40);
   const idx = [0]; let next = sp; for (let k = 1; k < c.length - 1; k++) if (cum[k] >= next){ idx.push(k); next = cum[k] + sp; } idx.push(c.length - 1);
   pushUndo();
@@ -1439,56 +1514,229 @@ function traceToRoute(it){
   toast('La trace est devenue un parcours : déplacez ses points pour la modifier');
 }
 
-/* ================= bibliothèque ================= */
-const lib = () => LS.get('lib', []);
-function libSave(a){ if (!LS.set('lib', a)){ toast('Mémoire du navigateur pleine : exportez puis supprimez des parcours', 6000); return false; } return true; }
-function libAdd(it){ const a = lib(), i = a.findIndex(x => x.id === it.id), copy = Object.assign({}, it); delete copy._climb; if (i >= 0) a[i] = copy; else a.unshift(copy); return libSave(a); }
+/* ================= bibliothèque « Mes parcours » ================= */
+// Gardée dans IndexedDB (place pour des centaines de parcours et de traces GPS) ; copie en mémoire dans LIB, le plus récent en tête.
+let LIB = [], LIBM = 'idb', LIBV = 0, LIBOK = false;
+const libSort = () => LIB.sort((a, b) => (b.at || b.date || 0) - (a.at || a.date || 0));
+async function libInit(){
+  let a = await IDB.all('lib');
+  const old = LS.get('lib', null);
+  if (!Array.isArray(a)){ LIBM = 'ls'; LIB = Array.isArray(old) ? old.filter(x => x && x.id) : []; libSort(); return; }
+  if (Array.isArray(old) && old.length){
+    // reprise des parcours gardés par la version précédente (localStorage), dans le même ordre
+    const have = new Set(a.map(x => x.id)), now = Date.now();
+    const add = old.map((x, i) => x && x.id && !have.has(x.id) ? Object.assign({}, x, {at: x.at || now - i * 1000}) : null).filter(Boolean);
+    if (!add.length || await IDB.tx('lib', o => { for (const it of add) o.put(it, it.id); })){ LS.del('lib'); a = a.concat(add); }
+    else { LIBM = 'ls'; LIB = old.filter(x => x && x.id); libSort(); return; }
+  }
+  LIB = a; libSort();
+  try{ if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+}
+const LIBP = libInit().catch(e => { console.error(e); LIBM = 'ls'; LIB = LS.get('lib', []); }).then(() => { LIBOK = true; });
+async function libWrite(put, del){
+  if (LIBM === 'idb'){ if (await IDB.tx('lib', o => { for (const it of put) o.put(it, it.id); for (const id of del) o.delete(id); })) return true; }
+  else {
+    const m = new Map(LIB.map(x => [x.id, x])); for (const id of del) m.delete(id); for (const it of put) m.set(it.id, it);
+    if (LS.set('lib', [...m.values()].sort((a, b) => (b.at || b.date || 0) - (a.at || a.date || 0)))) return true;
+  }
+  toast('Enregistrement impossible : la mémoire est pleine. Exportez puis supprimez des parcours.', 7000);
+  return false;
+}
+// ajoute ou met à jour (garde la place dans la liste)
+async function libPut(items){
+  items = [].concat(items).map(it => { const c = Object.assign({}, it), o = LIB.find(x => x.id === c.id); delete c._climb; c.at = (o && o.at) || c.at || Date.now(); return c; });
+  if (!items.length || !(await libWrite(items, []))) return false;
+  for (const c of items){ const i = LIB.findIndex(x => x.id === c.id); if (i >= 0) LIB[i] = c; else LIB.push(c); const t = TR.get(c.id); if (t) showTrace(c, false, t.c); }
+  libSort(); LIBV++; updateRStat(); return true;
+}
+async function libDel(ids){
+  const s = new Set(ids); if (!s.size || !(await libWrite([], [...s]))) return false;
+  LIB = LIB.filter(x => !s.has(x.id)); for (const id of s) hideTrace(id);
+  LIBV++; updateRStat(); return true;
+}
+// supprime de « Mes parcours » ; renvoie {n, name, undo} pour pouvoir annuler
+async function libRemove(ids){
+  const s = new Set(ids), gone = LIB.filter(x => s.has(x.id)); if (!gone.length) return null;
+  const shown = gone.filter(x => TR.has(x.id)).map(x => [x, TR.get(x.id).c]);
+  const ed = gone.find(x => x.id === R.id) || null, edSaved = !!ed && routeSaved();
+  if (!(await libDel(gone.map(x => x.id)))) return null;
+  let ver = -1;
+  if (ed){ if (edSaved) clearRoute(); else { R.id = null; saveDraft(); updateRStat(); } ver = R.ver; }
+  return {n: gone.length, name: gone[0].name, undo: async () => {
+    if (!(await libPut(gone))) return false;
+    for (const [x, c] of shown) showTrace(x, false, c);
+    if (ed && R.ver === ver){ if (edSaved && !R.wps.length) openRouteItem(ed); else if (!edSaved && !R.id){ R.id = ed.id; saveDraft(); LIBV++; updateRStat(); } }
+    return true;
+  }};
+}
+async function delUndo(ids){
+  const r = await libRemove(ids); if (!r) return;
+  toast(r.n > 1 ? r.n + ' éléments supprimés' : '« ' + r.name + ' » supprimé', 9000, {label: 'Annuler', fn: () => r.undo()});
+}
+
+// le parcours affiché est-il identique à sa version enregistrée ?
+let SAVC = {ver: -1, lib: -1, id: null, v: false};
+function routeSaved(){
+  if (!R.id || R.wps.length < 2) return false;
+  if (SAVC.ver === R.ver && SAVC.lib === LIBV && SAVC.id === R.id) return SAVC.v;
+  const it = LIB.find(x => x.id === R.id);
+  const v = !!it && it.type === 'route' && it.w === encPoly(R.wps, 6) && (it.s || []).length === R.segs.length && it.s.every((x, i) => x[0] === R.segs[i].m && x[1] === (R.segs[i].c ? encPoly(R.segs[i].c, 6) : ''));
+  SAVC = {ver: R.ver, lib: LIBV, id: R.id, v}; return v;
+}
+// ligne d'état sous le mode de tracé : nom, enregistré ou non, bouton Enregistrer / Nouveau
+function updateRStat(){
+  const n = R.wps.length; els.rstat.hidden = n < 2 || !LIBOK; if (els.rstat.hidden) return;
+  const sv = routeSaved();
+  els.rstat.classList.toggle('saved', sv);
+  els.rsIc.innerHTML = sv ? ic('check') : '<i></i>';
+  els.rname.textContent = R.id ? (R.name || 'Parcours') + (sv ? '' : ' · modifié') : (R.name ? R.name + ' · non enregistré' : 'Parcours non enregistré');
+  els.bQuick.innerHTML = sv ? ic('plus') + 'Nouveau' : ic('save') + 'Enregistrer';
+  els.bQuick.title = sv ? 'Commencer un autre parcours (celui-ci reste dans Mes parcours)' : 'Enregistrer dans Mes parcours';
+}
+// avant de remplacer le parcours affiché : proposer de l'enregistrer s'il ne l'est pas
+async function guardUnsaved(){
+  if (R.wps.length < 2 || routeSaved()) return true;
+  const r = await modal({title: 'Parcours non enregistré', html: '<p>Le parcours affiché n’est pas enregistré. L’enregistrer d’abord dans « Mes parcours » ?</p>',
+    actions: [{label: 'Enregistrer', value: 'save', primary: true}, {label: 'Ne pas enregistrer', value: 'skip', danger: true}, {label: 'Annuler', value: null}]});
+  if (!r || !r.value) return false;
+  return r.value === 'save' ? await saveRoute() : true;
+}
+async function newRoute(){
+  if (!R.wps.length){ toast('Touchez la carte pour poser le départ'); return; }
+  await LIBP;
+  if (!(await guardUnsaved())) return;
+  clearRoute(); toast('Nouveau parcours : touchez la carte pour poser le départ');
+}
+
 function routeItem(name){
   return {id: R.id || uid(), type: 'route', name, date: Date.now(), prof: S.prof, d: R.stats.d, up: R.stats.up, dn: R.stats.dn, t: R.stats.t,
     w: encPoly(R.wps, 6), s: R.segs.map(s => [s.m, s.c ? encPoly(s.c, 6) : '', s.st || 'ok'])};
 }
 function openRouteItem(it){
-  pushUndo();
+  pushUndo(); hideTrace(it.id);
   R.wps = decPoly(it.w, 6); R.segs = it.s.map(x => ({m: x[0], c: x[1] ? decPoly(x[1], 6) : null, st: x[2] || 'ok'}));
   R.name = it.name; R.id = it.id;
   if (it.prof && S.sp[it.prof]){ S.prof = it.prof; els.prof.value = it.prof; saveS(); }
   changed(); fitRoute();
 }
+// ouvrir un élément : un parcours se charge pour être modifié, une trace s'affiche
+async function openItem(it){
+  if (it.type !== 'route'){ showTrace(it, true); return true; }
+  if (R.id === it.id && routeSaved()){ fitRoute(); return true; }
+  if (!(await guardUnsaved())) return false;
+  openRouteItem(it); return true;
+}
 async function saveRoute(){
-  if (R.wps.length < 2){ toast('Tracez d’abord au moins deux points'); return; }
-  await ensureProfile();
+  if (R.wps.length < 2){ toast('Tracez d’abord au moins deux points'); return false; }
+  await LIBP; await ensureProfile();
+  const exists = !!R.id && LIB.some(x => x.id === R.id);
   const def = R.name || 'Parcours du ' + dateStr();
-  const acts = R.id ? [{label: 'Enregistrer', value: 'over', primary: true}, {label: 'Enregistrer une copie', value: 'copy'}] : [{label: 'Enregistrer', value: 'new', primary: true}];
+  const acts = exists ? [{label: 'Enregistrer', value: 'over', primary: true}, {label: 'Enregistrer une copie', value: 'copy'}] : [{label: 'Enregistrer', value: 'new', primary: true}];
   acts.push({label: 'Annuler', value: null});
   const st = R.stats;
-  const r = await modal({title: 'Enregistrer le parcours', html: '<label class="field"><span>Nom</span><input type="text" name="name" maxlength="120" value="' + esc(def) + '"></label><p class="note num">' + fmtKm(st.d) + (st.up != null ? ' · +' + fmtInt(st.up) + ' m' : '') + ' · ' + fmtDur(st.t) + ' ' + PROFN[S.prof] + '</p><p class="note">Gardé dans ce navigateur. Pour l’avoir sur un autre appareil : « Lien » ou « Exporter ».</p>', actions: acts});
-  if (!r || !r.value) return;
-  if (r.value === 'copy') R.id = null;
-  const name = (r.data.name || '').trim() || def;
-  const it = routeItem(name); R.id = it.id; R.name = name;
-  if (libAdd(it)){ toast('Parcours enregistré dans « Mes parcours »'); saveDraft(); updateStats(); }
+  const r = await modal({title: 'Enregistrer le parcours', html: '<label class="field"><span>Nom</span><input type="text" name="name" maxlength="120" value="' + esc(def) + '"></label><p class="note num">' + fmtKm(st.d) + (st.up != null ? ' · +' + fmtInt(st.up) + ' m' : '') + ' · ' + fmtDur(st.t) + ' ' + PROFN[S.prof] + '</p><p class="note">Gardé sur cet appareil, dans « Mes parcours ». Pour l’avoir ailleurs : « Lien » ou « Exporter ».</p>', actions: acts});
+  if (!r || !r.value) return false;
+  const prev = R.id; if (r.value !== 'over') R.id = null;
+  const name = (r.data.name || '').trim() || def, it = routeItem(name);
+  if (!(await libPut(it))){ R.id = prev; return false; }
+  R.id = it.id; R.name = name; saveDraft(); updateRStat();
+  toast('« ' + name + ' » enregistré dans Mes parcours');
+  return true;
 }
-function openLib(){
-  const draw = d => {
-    const a = lib(), ul = d.querySelector('.lib');
-    ul.innerHTML = a.length ? a.map(it => '<li data-id="' + esc(it.id) + '"><div class="t"><span class="tag">' + (it.type === 'route' ? 'Parcours' : it.src === 'gps' ? 'GPS' : 'Import') + '</span>' + esc(it.name) + '</div><div class="m num">' + dateFR(it.date) + ' · ' + fmtKm(it.d) + (it.up != null && isFinite(it.up) ? ' · +' + fmtInt(it.up) + ' m' : '') + (it.type === 'route' && it.t ? ' · ' + fmtDur(it.t) + ' ' + (PROFN[it.prof] || '') : it.dur ? ' · ' + fmtDur(it.dur) : '') + '</div><div class="a"><button type="button" class="btn primary" data-a="open">Ouvrir</button><button type="button" class="btn" data-a="exp">Exporter</button><button type="button" class="btn" data-a="ren">Renommer</button><button type="button" class="btn danger" data-a="del">Supprimer</button></div></li>').join('') : '<li class="note">Aucun parcours enregistré pour l’instant.</li>';
+
+async function openLib(){
+  await LIBP;
+  const KN = {route: ['Parcours', 'Parcours'], gps: ['GPS', 'GPS'], imp: ['Import', 'Importés']};
+  const kind = it => it.type === 'route' ? 'route' : it.src === 'gps' ? 'gps' : 'imp';
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const meta = it => dateFR(it.date) + ' · ' + fmtKm(it.d) + (it.up != null && isFinite(it.up) ? ' · +' + fmtInt(it.up) + ' m' : '') + (it.type === 'route' && it.t ? ' · ' + fmtDur(it.t) + ' ' + (PROFN[it.prof] || '') : it.dur ? ' · ' + fmtDur(it.dur) : '');
+  const st = {q: '', f: 'all', sel: null};
+  let d = null, undo = null, undoT = null;
+  const visible = () => { const q = norm(st.q); return LIB.filter(it => (st.f === 'all' || kind(it) === st.f) && (!q || norm(it.name).includes(q))); };
+  const draw = () => {
+    if (!d) return;
+    const cnt = {route: 0, gps: 0, imp: 0}; for (const it of LIB) cnt[kind(it)]++;
+    if (st.f !== 'all' && !cnt[st.f]) st.f = 'all';
+    const types = Object.keys(cnt).filter(k => cnt[k]);
+    d.querySelector('.lq').hidden = LIB.length <= 6 && !st.q;
+    d.querySelector('.fchips').innerHTML = types.length > 1 ? [['all', 'Tous', LIB.length]].concat(types.map(k => [k, KN[k][1], cnt[k]])).map(([k, l, n]) => '<button type="button" data-f="' + k + '" aria-pressed="' + (st.f === k) + '">' + l + ' <span class="num">' + n + '</span></button>').join('') : '';
+    const vis = visible(), tools = d.querySelector('.ltools');
+    if (st.sel){
+      for (const id of [...st.sel]) if (!LIB.some(x => x.id === id)) st.sel.delete(id);
+      const n = st.sel.size, all = vis.length > 0 && vis.every(it => st.sel.has(it.id));
+      tools.innerHTML = '<label class="check"><input type="checkbox" data-a="all"' + (all ? ' checked' : '') + '> Tout</label>' +
+        '<button type="button" class="btn" data-a="selshow"' + (n ? '' : ' disabled') + '>' + ic('eye') + 'Afficher' + (n ? ' (' + n + ')' : '') + '</button>' +
+        '<button type="button" class="btn danger" data-a="seldel"' + (n ? '' : ' disabled') + '>' + ic('trash') + 'Supprimer' + (n ? ' (' + n + ')' : '') + '</button>' +
+        '<button type="button" class="btn" data-a="selend">OK</button>';
+    } else {
+      tools.innerHTML = '<span class="note">' + (LIB.length && types.length < 2 ? LIB.length + ' enregistré' + (LIB.length > 1 ? 's' : '') : '') + '</span>' +
+        (TR.size ? '<button type="button" class="btn" data-a="hideall">Tout masquer</button>' : '') +
+        (LIB.length ? '<button type="button" class="btn" data-a="selmode">' + ic('select') + 'Sélectionner</button>' : '');
+    }
+    d.querySelector('.lib').innerHTML = vis.length ? vis.map(it => {
+      const t = TR.get(it.id), tag = '<span class="tag">' + KN[kind(it)][0] + '</span>', id = ' data-id="' + esc(it.id) + '"';
+      if (st.sel){ const on = st.sel.has(it.id); return '<li' + id + (on ? ' class="ck"' : '') + '><label class="sel"><input type="checkbox" data-a="ck"' + (on ? ' checked' : '') + '><span class="tx"><span class="t" style="display:block">' + tag + esc(it.name) + '</span><span class="m num" style="display:block">' + meta(it) + '</span></span></label></li>'; }
+      return '<li' + id + (t ? ' class="sh" style="--c:' + t.c + '"' : '') + '><div class="h"><div class="tx"><div class="t">' + tag + esc(it.name) + '</div><div class="m num">' + meta(it) + '</div></div>' +
+        '<button type="button" class="ib" data-a="eye" aria-pressed="' + !!t + '" title="' + (t ? 'Masquer de la carte' : 'Afficher sur la carte') + '" aria-label="Afficher sur la carte">' + ic('eye') + '</button>' +
+        '<button type="button" class="ib danger" data-a="del" title="Supprimer" aria-label="Supprimer « ' + esc(it.name) + ' »">' + ic('trash') + '</button></div>' +
+        '<div class="a"><button type="button" class="btn primary" data-a="open">' + (it.type === 'route' ? 'Ouvrir' : 'Voir') + '</button><button type="button" class="btn" data-a="exp">Exporter</button><button type="button" class="btn" data-a="ren">Renommer</button></div></li>';
+    }).join('') : '<li class="note">' + (LIB.length ? 'Aucun élément ne correspond.' : 'Rien d’enregistré pour l’instant. Tracez un parcours puis touchez « Enregistrer », ou enregistrez une trace GPS.') + '</li>';
+    const ub = d.querySelector('.undo'); ub.hidden = !undo; if (undo) ub.querySelector('span').textContent = undo.msg;
   };
+  const setUndo = (msg, fn) => { clearTimeout(undoT); undo = fn ? {msg, fn} : null; if (undo) undoT = setTimeout(() => { undo = null; draw(); }, 10000); draw(); };
+  const removed = r => { if (r) setUndo(r.n > 1 ? r.n + ' éléments supprimés' : '« ' + r.name + ' » supprimé', r.undo); };
   modal({title: 'Mes parcours', wide: true, actions: [],
-    html: '<ul class="lib"></ul><h3>Sauvegarde</h3><p class="note">Les parcours sont gardés dans ce navigateur, sur cet appareil. Une sauvegarde permet de les conserver ailleurs ou de les passer sur un autre appareil (Importer).</p><div class="wrap"><button type="button" class="btn" data-a="backup">' + ic('download') + 'Exporter tout</button><button type="button" class="btn" data-a="import">' + ic('upload') + 'Importer un fichier</button></div>',
-    onOpen: d => {
-      draw(d);
+    html: '<div class="lbar"><input type="search" class="lq" placeholder="Rechercher un nom" aria-label="Rechercher dans Mes parcours" enterkeyhint="search" hidden><div class="fchips"></div><div class="ltools"></div></div>' +
+      '<ul class="lib"></ul><div class="undo" hidden><span></span><button type="button" data-a="undo">Annuler</button></div>' +
+      '<h3>Sauvegarde</h3><p class="note">Tout est gardé sur cet appareil. Une sauvegarde permet de les conserver ailleurs ou de les passer sur un autre appareil (Importer).</p><div class="wrap"><button type="button" class="btn" data-a="backup">' + ic('download') + 'Exporter tout</button><button type="button" class="btn" data-a="import">' + ic('upload') + 'Importer un fichier</button></div>',
+    onOpen: dd => {
+      d = dd; draw();
+      const q = d.querySelector('.lq');
+      q.addEventListener('input', () => { st.q = q.value; draw(); });
+      q.addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); q.blur(); } });
+      d.addEventListener('change', ev => {
+        const c = ev.target.closest('input[data-a]'); if (!c || !st.sel) return;
+        if (c.dataset.a === 'all'){ const vis = visible(); if (c.checked) vis.forEach(it => st.sel.add(it.id)); else vis.forEach(it => st.sel.delete(it.id)); }
+        else { const li = c.closest('li'); if (li){ if (c.checked) st.sel.add(li.dataset.id); else st.sel.delete(li.dataset.id); } }
+        draw();
+      });
       d.addEventListener('click', async ev => {
+        const f = ev.target.closest('button[data-f]'); if (f){ st.f = f.dataset.f; draw(); return; }
         const b = ev.target.closest('button[data-a]'); if (!b) return;
         const a = b.dataset.a;
-        if (a === 'backup'){ const items = lib(); if (!items.length){ toast('Rien à sauvegarder'); return; } download('abef-sentiers-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json', 'application/json', JSON.stringify({app: 'abef-sentiers', v: 1, date: Date.now(), items})); return; }
+        if (a === 'backup'){ if (!LIB.length){ toast('Rien à sauvegarder'); return; } download('abef-sentiers-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json', 'application/json', JSON.stringify({app: 'abef-sentiers', v: 1, date: Date.now(), items: LIB})); return; }
         if (a === 'import'){ d.close(''); els.fileIn.value = ''; els.fileIn.click(); return; }
-        const li = b.closest('li'), it = li && lib().find(x => x.id === li.dataset.id); if (!it) return;
-        if (a === 'open'){ d.close(''); if (it.type === 'route') openRouteItem(it); else showTrace(it, true); }
-        else if (a === 'exp'){ openExport(it.type === 'route' ? itemRouteSource(it) : traceSource(it)); }
-        else if (a === 'ren'){ const r = await modal({title: 'Renommer', html: '<label class="field"><span>Nom</span><input type="text" name="name" maxlength="120" value="' + esc(it.name) + '"></label>', actions: [{label: 'Renommer', value: true, primary: true}, {label: 'Annuler', value: null}]}); if (r && r.value && r.data.name.trim()){ it.name = r.data.name.trim(); libAdd(it); if (R.id === it.id){ R.name = it.name; updateStats(); saveDraft(); } const t = TR.get(it.id); if (t){ t.item.name = it.name; renderTraces(); } draw(d); } }
-        else if (a === 'del'){ if (await confirmBox('Supprimer', '« ' + it.name + ' » sera supprimé de ce navigateur.', 'Supprimer')){ libSave(lib().filter(x => x.id !== it.id)); if (R.id === it.id){ R.id = null; saveDraft(); } hideTrace(it.id); draw(d); } }
+        if (a === 'undo'){ const u = undo; setUndo(null); if (u) await u.fn(); draw(); return; }
+        if (a === 'hideall'){ hideAll(); draw(); return; }
+        if (a === 'selmode'){ st.sel = new Set(); draw(); return; }
+        if (a === 'selend'){ st.sel = null; draw(); return; }
+        if (a === 'selshow'){
+          const items = LIB.filter(x => st.sel.has(x.id)); if (!items.length) return;
+          const open = x => x.type === 'route' && x.id === R.id && R.wps.length > 1; // déjà sur la carte, en rouge
+          for (const x of items) if (!TR.has(x.id) && !open(x)) showTrace(x, false);
+          d.close('');
+          const bb = L.latLngBounds([]); for (const x of items){ const t = TR.get(x.id); if (t) bb.extend(t.g.getBounds()); else if (open(x)) bb.extend(L.latLngBounds(fullCoords().c)); } fitTo(bb);
+          return;
+        }
+        if (a === 'seldel'){
+          const ids = [...st.sel]; if (!ids.length) return;
+          if (ids.length >= 5 && !(await confirmBox('Supprimer ' + ids.length + ' éléments', 'Ils seront supprimés de cet appareil.', 'Supprimer'))) return;
+          const r = await libRemove(ids); if (r){ st.sel = null; removed(r); }
+          return;
+        }
+        const li = b.closest('li'), it = li && LIB.find(x => x.id === li.dataset.id); if (!it) return;
+        if (a === 'eye'){ if (TR.has(it.id)) hideTrace(it.id); else showTrace(it, false); draw(); }
+        else if (a === 'del') removed(await libRemove([it.id]));
+        else if (a === 'open'){ d.close(''); openItem(it); }
+        else if (a === 'exp') openExport(it.type === 'route' ? itemRouteSource(it) : traceSource(it));
+        else if (a === 'ren'){
+          const r = await modal({title: 'Renommer', html: '<label class="field"><span>Nom</span><input type="text" name="name" maxlength="120" value="' + esc(it.name) + '"></label>', actions: [{label: 'Renommer', value: true, primary: true}, {label: 'Annuler', value: null}]});
+          const name = r && r.value ? (r.data.name || '').trim() : '';
+          if (name && name !== it.name && await libPut(Object.assign({}, it, {name})) && R.id === it.id){ R.name = name; saveDraft(); updateRStat(); }
+          draw();
+        }
       });
-    }});
+    }}).then(() => { clearTimeout(undoT); d = null; });
 }
 
 /* ================= export, lien, import ================= */
@@ -1629,18 +1877,21 @@ async function importFile(file){
   } else {
     const j = JSON.parse(t);
     if (j && j.app === 'abef-sentiers' && Array.isArray(j.items)){
-      const cur = lib(), ids = new Set(cur.map(x => x.id)); let n = 0;
-      for (const it of j.items) if (it && it.id && !ids.has(it.id)){ cur.push(it); n++; }
-      cur.sort((a, b) => (b.date || 0) - (a.date || 0)); libSave(cur);
-      toast(n + ' parcours ajouté' + (n > 1 ? 's' : '') + ' depuis la sauvegarde'); return;
+      await LIBP;
+      const ids = new Set(LIB.map(x => x.id));
+      const add = j.items.filter(it => it && it.id && (it.type === 'route' || it.type === 'track') && !ids.has(it.id)).map(it => Object.assign({}, it, {at: it.at || it.date || Date.now()}));
+      if (add.length && !(await libPut(add))) return;
+      const n = add.length;
+      toast(n ? n + ' élément' + (n > 1 ? 's' : '') + ' ajouté' + (n > 1 ? 's' : '') + ' à Mes parcours' : 'Tout ce qui est dans cette sauvegarde est déjà dans Mes parcours'); return;
     }
     res = parseGeoJSON(j);
   }
   if (!res.lines.length) throw new Error('aucune trace dans ce fichier');
   const name = res.name || file.name.replace(/\.[^.]+$/, '');
   const it = trackItem(name, res.lines, 'import'); it.wpts = res.wpts.slice(0, 200);
-  libAdd(it); showTrace(it, true);
-  toast('« ' + name + ' » importé (' + fmtKm(it.d) + ')');
+  await LIBP;
+  const okSave = await libPut(it); showTrace(it, true);
+  if (okSave) toast('« ' + name + ' » importé dans Mes parcours (' + fmtKm(it.d) + ')');
 }
 
 /* ================= cartes hors ligne ================= */
@@ -1885,6 +2136,11 @@ setMode(S.mode);
 const dr = LS.get('draft', null);
 if (dr && Array.isArray(dr.w)){ R.wps = dr.w; R.segs = Array.isArray(dr.s) ? dr.s : []; R.name = dr.n || ''; R.id = dr.id || null; if (R.segs.length !== Math.max(0, R.wps.length - 1)){ R.wps = []; R.segs = []; } }
 changed();
+// « Mes parcours » prêt : on remet sur la carte ce qui y était affiché
+LIBP.then(() => {
+  for (const [id, c] of LS.get('shown', [])){ const it = LIB.find(x => x.id === id); if (it && !(it.type === 'route' && it.id === R.id)) showTrace(it, false, c); }
+  saveShown(); updateRStat();
+});
 if (!readHash() && R.wps.length > 1 && !LS.get('view', null)) fitRoute();
 netStatus('');
 if (map.getZoom() >= 14) autoLoad();
@@ -1902,8 +2158,11 @@ if (pend && Array.isArray(pend.segs) && pend.segs.some(s => s.length)){
       GPS.follow = true; wakeOn(); recUI(); clearInterval(recTimer); recTimer = setInterval(() => { if (!document.hidden) recUI(); }, 1000);
     } else if (v === 'save'){
       const segs = pend.segs.filter(s => s.length > 1);
-      if (segs.length){ const it = trackItem('Trace du ' + dateStr(pend.tStart), segs, 'gps'); libAdd(it); showTrace(it, true); toast('Trace enregistrée dans « Mes parcours »'); }
-      LS.del('rec');
+      if (segs.length){
+        const it = trackItem('Trace du ' + dateStr(pend.tStart), segs, 'gps'); await LIBP;
+        if (await libPut(it)){ showTrace(it, true); toast('Trace enregistrée dans « Mes parcours »'); LS.del('rec'); }
+        else { showTrace(it, true); openExport(traceSource(it)); }
+      } else LS.del('rec');
     } else if (v === 'drop'){ if (await confirmBox('Supprimer la trace', 'La trace GPS interrompue sera perdue.', 'Supprimer')) LS.del('rec'); }
   }, 400);
 }
@@ -1924,7 +2183,7 @@ if (APPP){
 }
 // version web installable : fonctionnement hors ligne de la page elle-même
 if (!CAP && 'serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
-window.ABEF = {map, R, NET, S, REC, GPS, TR, PRO, Q, ZONES: () => ZONES, buildGraph, astar, snapG, offline, NETST, loadDems, demAt};
+window.ABEF = {map, R, NET, S, REC, GPS, TR, PRO, Q, ZONES: () => ZONES, buildGraph, astar, snapG, offline, NETST, loadDems, demAt, LIB: () => LIB, LIBP, LIBM: () => LIBM, routeSaved};
 }
 </script>
 </body>
